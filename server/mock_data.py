@@ -35,5 +35,21 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Load submitted restocking orders. Unlike the other datasets this one is
+# written back to disk, so orders survive a server restart.
+RESTOCK_ORDERS_FILE = os.path.join(DATA_DIR, 'restock_orders.json')
+restock_orders = load_json_file('restock_orders.json')
+
+
+def save_restock_orders(orders_to_save):
+    """Persist restocking orders to RESTOCK_ORDERS_FILE.
+
+    The path is read from the module at call time (not captured as a default
+    argument) so tests can monkeypatch it to a temporary file.
+    """
+    with open(RESTOCK_ORDERS_FILE, 'w') as f:
+        json.dump(orders_to_save, f, indent=2)
+        f.write('\n')
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data
